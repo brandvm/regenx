@@ -25,6 +25,15 @@ harvested across all client repos to improve `brandvm/wf-template`.
 
 ## This project
 
+### 2026-12-30 · The shared nav can't go on the 404 page
+- Area: mcp
+- Scope: template-candidate
+- Symptom: inserting `G | Navigation` on the 404 page failed: "Dynamic elements are not allowed in undefined page" (BATCH_FAILED).
+- Cause: Webflow doesn't allow CMS content on utility pages (404, 401), and the nav's Patient Information menu holds a CMS article card.
+- Fix: the 404 page has its own header (logo + Schedule Consultation) built from the nav's classes. It isn't linked to the component, so repeat logo or button changes there. `G | Components` and `G | Footer` insert fine.
+- Status: documented
+- Found by: claude
+
 ### 2026-11-23 · An MCP-built form text input is required by default
 - Area: mcp
 - Scope: template-candidate
