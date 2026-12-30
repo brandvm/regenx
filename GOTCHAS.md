@@ -34,6 +34,15 @@ harvested across all client repos to improve `brandvm/wf-template`.
 - Status: documented
 - Found by: claude
 
+### 2026-12-08 · A scrolling box without data-lenis-prevent won't take the mouse wheel
+- Area: js
+- Scope: template-candidate
+- Symptom: The "In this Article" TOC box on treatment pages (Products template) wouldn't scroll with the wheel; the page scrolled instead. The same box on /practice-policy and posts worked.
+- Cause: Lenis takes every wheel event unless an ancestor has `data-lenis-prevent`. The legal pages and the Posts template had it on `.article-sticky-block`; the Products template didn't.
+- Fix: custom attribute `data-lenis-prevent` (empty value) on the Products template's `Article Sticky | Block`. Any element with its own `overflow: auto` needs it.
+- Status: fixed in Webflow, published live 2026-12-08
+- Found by: human
+
 ### 2026-11-23 · An MCP-built form text input is required by default
 - Area: mcp
 - Scope: template-candidate
